@@ -1,0 +1,12 @@
+﻿{
+  "telemetry_topic": "sparrow/<device_id>/telemetry",
+  "event_topic": "sparrow/<device_id>/events",
+  "telemetry_example": {
+    "device_id": "5090A4",
+    "timestamp": "2026-12-09T14:00:47Z",
+    "temperature_c": 5.0,
+    "humidity_pct": 46.0,
+    "light_lux": 320.0,
+    "event": "light_change"
+  }
+}
