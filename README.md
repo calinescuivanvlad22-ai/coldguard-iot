@@ -8,7 +8,7 @@ It combines continuous environmental sensing, automated `IF–FOR–THEN` alerti
 
 ## 1. Hardware
 
-### Top-Level Architecture Diagram
+### Top-Level Architecture & Schematic
 
 ```mermaid
 flowchart LR
@@ -17,7 +17,7 @@ flowchart LR
         ENV["Temp / Humidity /<br/>Pressure / Gas Sensors"]
         OPT["Ambient Light Sensor (lux)"]
         IMU["Accelerometer (g)<br/>Shock and Fall Events"]
-        MIC["Sound Level Sensor (dB)<br/>Local-only, no audio stored"]
+        MIC["Sound Level Sensor (dB)<br/>Local-only, audio discarded"]
         UI["OLED Screen + RGB LED +<br/>Event Marker Button"]
         BAT["LiPo Battery<br/>(1000 mAh)"]
 
@@ -39,7 +39,7 @@ flowchart LR
     MCU -- "MQTT Telemetry (5s-15m)<br/>+ Instant Events (<1s)" --> WIFI
 ```
 
-![Top-Level Hardware Schematic](docs/schematics/top_level_schematic.png)
+![Top-Level Hardware & Communication Schematic](docs/schematics/top_level_schematic.png)
 
 ### Bill of Materials (BOM)
 
@@ -61,7 +61,7 @@ flowchart LR
 | 2 | **Calibrated Temp/RH Sensor (±0.2 °C)** | 1 | EU GDP legal compliance accuracy | 6.00 |
 | 3 | **Ambient Light + 3-Axis Accelerometer** | 1 | Instant lid-open and shock/drop interrupts | 4.00 |
 | 4 | **Hardware Secure Element Chip** | 1 | Digitally signs readings on-device | 2.50 |
-| 5 | **Primary Lithium Battery (3.6 V, 2400 mAh)** | 1 | 12+ month life at 15-min deep-sleep interval | 6.50 |
+| 5 | **Primary Lithium Battery (3.6 V, 2400 mAh)** | 1 | ~12+ month life at 15-min deep-sleep interval | 6.50 |
 | 6 | **IP65 Tamper-Evident Enclosure + Mount** | 1 | Mounts node to inner wall away from ice packs | 8.00 |
 | | **Target Unit Hardware Cost** | | | **€45.00** |
 
@@ -100,7 +100,7 @@ python -m venv .venv
 | Test ID | Objective Verified | Observed Result | Status |
 | :---: | :--- | :--- | :---: |
 | **T1** | **Lid-Open and Thermal Lag Detection** | Baseline held at `5.0 °C`, `46.0% RH`, `<3 lux`. Upon lid opening (`14:00:47Z`), light spiked immediately to `320.0 lux` (peak `325.8 lux`), humidity jumped `+36.0%` to `82.0% RH` in `17 s`, and temperature rose `+9.0 °C` (crossing `8 °C` at `+11 s`, peaking at `14.0 °C` at `+31 s`). | PASS |
-| **T2** | **False-Alarm Suppression (`FOR` Timer)** | `Lid Left Open` fired **YELLOW** after sustained light breach; `Warm Excursion` fired **RED** after sustained `>8 °C` breach; both cleared automatically back to **GREEN** after lid closure. | PASS |
+| **T2** | **False-Alarm Suppression (`FOR` Timer)** | `Lid Left Open` fired **YELLOW** after sustained light breach; `Warm Excursion` fired **RED** after sustained `>8 °C` breach; both cleared back to **GREEN** after lid closure. | PASS |
 | **T3** | **Low-Power Interval vs. Instant Events** | Switching telemetry interval to low-power mode preserved immediate `<1 s` delivery of the `fall` shock event (`14:01:44Z`, orange marker). | PASS |
 | **T4** | **Battery Life and TCO Modeling** | NB-IoT deep sleep at 15-min interval yields ~6-month life on 1000 mAh (2 depot swaps/yr × €15 × 50 containers = **€1,500/customer/year**). | PASS |
 | **T5** | **Tamper Detection (SHA-256 Chain)** | Modifying a single reading in **Block 0** broke the hash chain immediately (`ALERT: Tampered reading inside Block 0`). | PASS |
@@ -108,18 +108,22 @@ python -m venv .venv
 ### Evidence Charts
 
 **Lid-Open, Recovery and Drop Event Test:**
-![Lid-Open Experiment Chart](docs/charts/experiment_lid_open.png)
+
+![ColdGuard Experiment: Lid Opened](docs/charts/experiment_lid_open.png)
 
 **SHA-256 Tamper Detection Test:**
-![Hash Chain Tamper Alert](docs/charts/hash_chain_tamper.png)
+
+![SHA-256 Hash Chain Integrity Alert](docs/charts/hash_chain_tamper.png)
 
 ---
 
 ## 4. Filmed Demo
-* **Demo Video:** [Watch the 90-second ColdGuard Demo](https://youtu.be/6-H2EVZf02k)
+* **Demo Video:** [Watch the 90-second ColdGuard Demo](https://youtu.be/6-H2EVZf02k?si=BJDwHOuK0tdu7vb9)
 * **Covered in video:** Live dashboard baseline, lid-open breach and LED color transitions (`GREEN → YELLOW → RED → GREEN`), low-power drop event, and SHA-256 tamper detection on Block 0.
 
 ---
 
-## Team ColdGuard — Tamper-Evident Cold-Chain IoT Monitoring
-CALINESCU - IVAN VLAD - MDBI
+## Team
+* [Your Name]
+* [Teammate 2 Name]
+* [Teammate 3 Name]
