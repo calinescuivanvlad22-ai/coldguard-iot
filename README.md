@@ -127,3 +127,4 @@ python -m venv .venv
 
 ## Team ColdGuard — Tamper-Evident Cold-Chain IoT Monitoring
 CALINESCU - IVAN VLAD - MDBI
+CORINA ZIRNOVAN - MDBI
