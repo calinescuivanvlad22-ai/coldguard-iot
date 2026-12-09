@@ -39,7 +39,8 @@ flowchart LR
     MCU -- "MQTT Telemetry (5s-15m)<br/>+ Instant Events (<1s)" --> WIFI
 ```
 
-![Top-Level Hardware & Communication Schematic](docs/schematics/top_level_schematic.png)
+![Top-Level Hardware & Communication Schematic](<img width="2720" height="1530" alt="top_level_schematic png" src="https://github.com/user-attachments/assets/d99b6768-e728-473b-8559-63a891b80037" />
+)
 
 ### Bill of Materials (BOM)
 
@@ -109,11 +110,13 @@ python -m venv .venv
 
 **Lid-Open, Recovery and Drop Event Test:**
 
-![ColdGuard Experiment: Lid Opened](docs/charts/experiment_lid_open.png)
+![ColdGuard Experiment: Lid Opened](<img width="2720" height="1530" alt="experiment_lid_open png" src="https://github.com/user-attachments/assets/cba07b94-84a9-4371-80ab-a5e997c81d9c" />
+)
 
 **SHA-256 Tamper Detection Test:**
 
-![SHA-256 Hash Chain Integrity Alert](docs/charts/hash_chain_tamper.png)
+![SHA-256 Hash Chain Integrity Alert](<img width="2720" height="1530" alt="hash_chain_tamper png" src="https://github.com/user-attachments/assets/84234f74-9fa1-47bd-aa2e-74c037784dd4" />
+)
 
 ---
 
@@ -123,7 +126,5 @@ python -m venv .venv
 
 ---
 
-## Team
-* [Your Name]
-* [Teammate 2 Name]
-* [Teammate 3 Name]
+## Team ColdGuard — Tamper-Evident Cold-Chain IoT Monitoring
+CALINESCU - IVAN VLAD - MDBI
